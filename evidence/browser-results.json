@@ -1,0 +1,110 @@
+[
+  {
+    "name": "390x844 lesson loading",
+    "detail": "12 cards rendered from GET /lessons"
+  },
+  {
+    "name": "390x844 responsive width",
+    "detail": "scrollWidth 390 <= viewport 390"
+  },
+  {
+    "name": "390x844 search",
+    "detail": "Quatre Bornes returned 2 lessons"
+  },
+  {
+    "name": "390x844 clear search",
+    "detail": "12 lessons restored"
+  },
+  {
+    "name": "390x844 sorting",
+    "detail": "price ascending then descending verified"
+  },
+  {
+    "name": "768x1024 lesson loading",
+    "detail": "12 cards rendered from GET /lessons"
+  },
+  {
+    "name": "768x1024 responsive width",
+    "detail": "scrollWidth 768 <= viewport 768"
+  },
+  {
+    "name": "768x1024 search",
+    "detail": "Quatre Bornes returned 2 lessons"
+  },
+  {
+    "name": "768x1024 clear search",
+    "detail": "12 lessons restored"
+  },
+  {
+    "name": "768x1024 sorting",
+    "detail": "price ascending then descending verified"
+  },
+  {
+    "name": "1280x900 lesson loading",
+    "detail": "12 cards rendered from GET /lessons"
+  },
+  {
+    "name": "1280x900 responsive width",
+    "detail": "scrollWidth 1280 <= viewport 1280"
+  },
+  {
+    "name": "1280x900 search",
+    "detail": "Quatre Bornes returned 2 lessons"
+  },
+  {
+    "name": "1280x900 clear search",
+    "detail": "12 lessons restored"
+  },
+  {
+    "name": "1280x900 sorting",
+    "detail": "price ascending then descending verified"
+  },
+  {
+    "name": "1280x900 teacher selection",
+    "detail": "six teachers and backend SVG photo loaded"
+  },
+  {
+    "name": "1280x900 teacher lessons",
+    "detail": "Amita Ramful has two lessons"
+  },
+  {
+    "name": "1280x900 cart",
+    "detail": "one line added and checkout disabled without valid details"
+  },
+  {
+    "name": "1280x900 removal",
+    "detail": "line removed and empty booking shown"
+  },
+  {
+    "name": "1280x900 multiple spaces",
+    "detail": "two lessons with multiple spaces in cart"
+  },
+  {
+    "name": "1280x900 invalid details",
+    "detail": "inline errors shown and submit stays disabled"
+  },
+  {
+    "name": "1280x900 network failure",
+    "detail": "aborted POST /orders produced an error, not success"
+  },
+  {
+    "name": "1280x900 database failure",
+    "detail": "PUT failure prevented success (1 PUT intercepted)"
+  },
+  {
+    "name": "1280x900 duplicate clicks",
+    "detail": "second click could not create another order"
+  },
+  {
+    "name": "1280x900 checkout confirmation",
+    "detail": "success shown; robotics-club enrolment count is 4"
+  },
+  {
+    "name": "1280x900 insufficient availability",
+    "detail": "zero-space lesson is disabled as Fully booked"
+  },
+  {
+    "name": "console errors",
+    "detail": "no unexpected browser console errors"
+  }
+]
