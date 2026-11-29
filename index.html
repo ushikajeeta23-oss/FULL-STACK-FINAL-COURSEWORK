@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AfterClass is a fictional after-school lesson booking service for families in Mauritius. Compare lessons, sort the catalogue and reserve places.">
+    <title>AfterClass | After-school lessons in Mauritius</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23193C36'/%3E%3Cpath%20d='M7%2022c4.5-8%209-10.5%2018-13'%20stroke='%23C47751'%20stroke-width='3'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div id="app" v-cloak>
+        <header class="site-header">
+            <div class="container header-inner">
+                <a class="brand" href="#top" aria-label="AfterClass home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M4.5 16.5c3-5.8 6.8-8.6 15-10.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M8.2 19.2c2.3-3.4 5-5.2 9.4-6.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+                        </svg>
+                    </span>
+                    <span class="brand-name" v-text="siteName"></span>
+                </a>
+
+                <nav class="site-nav" aria-label="Primary">
+                    <a href="#lessons" @click="showLessons">Lessons</a>
+                    <a href="#teachers" @click.prevent="showTeachers">Teachers</a>
+                    <a href="#how-it-works">How it works</a>
+                    <a href="#about">About</a>
+                </nav>
+
+                <button
+                    class="booking-button"
+                    type="button"
+                    @click="toggleCart"
+                    :class="{ 'has-items': cartCount > 0 }"
+                    :aria-label="'Booking, ' + cartCount + (cartCount === 1 ? ' place' : ' places')"
+                >
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    <span>Booking</span>
+                    <span class="booking-count" aria-hidden="true">{{ cartCount }}</span>
+                </button>
+            </div>
+        </header>
+
+        <main id="main">
+            <div v-if="apiError" class="container api-banner-wrap">
+                <div class="api-banner" role="alert">
+                    <p class="api-banner-message">
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <span>{{ apiError }}</span>
+                    </p>
+                    <button class="api-banner-dismiss" type="button" @click="dismissApiError" aria-label="Dismiss error message">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <section class="hero" id="top">
+                <div class="container hero-grid">
+                    <div class="hero-copy">
+                        <p class="term-line">
+                            <span class="term-dot" aria-hidden="true"></span>
+                            <span v-text="currentTerm"></span>
+                            <span class="term-separator" aria-hidden="true"></span>
+                            <span>Mauritius</span>
+                        </p>
+
+                        <h1>A better afternoon starts with the right class.</h1>
+
+                        <p class="hero-lede">
+                            Compare after-school lessons in Quatre Bornes, Vacoas, Rose Hill and nearby.
+                            Sort the catalogue, reserve a place and review your booking before checkout.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a class="button button-primary" href="#lessons" @click="showLessons">
+                                Explore lessons
+                                <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                            </a>
+                            <a class="text-link" href="#how-it-works">How booking works</a>
+                        </div>
+                    </div>
+
+                    <aside class="planner" aria-label="Sample after-school timetable">
+                        <div class="planner-top">
+                            <span class="planner-kicker">A week after school</span>
+                            <span class="planner-term">Term 1</span>
+                        </div>
+
+                        <div class="planner-rows">
+                            <div class="planner-row">
+                                <span class="planner-day">Tue</span>
+                                <div class="planner-lesson">
+                                    <strong>Mathematics Support</strong>
+                                    <span>Quatre Bornes · 16:00–17:15</span>
+                                </div>
+                                <span class="planner-seats" role="img" aria-label="5 places">5</span>
+                            </div>
+
+                            <div class="planner-row">
+                                <span class="planner-day">Thu</span>
+                                <div class="planner-lesson">
+                                    <strong>French Language Workshop</strong>
+                                    <span>Vacoas · 16:00–17:15</span>
+                                </div>
+                                <span class="planner-seats" role="img" aria-label="5 places">5</span>
+                            </div>
+
+                            <div class="planner-row">
+                                <span class="planner-day">Sat</span>
+                                <div class="planner-lesson">
+                                    <strong>Coding and Digital Skills</strong>
+                                    <span>Ebene · 10:45–12:15</span>
+                                </div>
+                                <span class="planner-seats" role="img" aria-label="5 places">5</span>
+                            </div>
+                        </div>
+
+                        <div class="planner-footer">
+                            <span>Small groups. A steady weekly rhythm.</span>
+                            <span class="planner-stamp" aria-hidden="true">5 places<br>per class</span>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="catalogue" id="lessons" v-if="currentView === 'lessons'">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-note">The catalogue</p>
+                            <h2>Find a class that fits your week.</h2>
+                        </div>
+                        <p class="section-meta">
+                            12 lessons across six Mauritian towns.
+                            Every group starts with five places.
+                        </p>
+                    </div>
+
+                    <div class="catalogue-layout">
+                        <aside class="catalogue-controls" aria-labelledby="sort-title">
+                            <p class="preview-label" id="sort-title">Find and sort</p>
+                            <p class="preview-copy">
+                                Search the catalogue by topic or location, or reorder the lessons shown.
+                            </p>
+
+                            <div class="sort-field">
+                                <label for="lesson-search">Search lessons</label>
+                                <div class="search-row">
+                                    <input
+                                        id="lesson-search"
+                                        type="search"
+                                        v-model.trim="searchQuery"
+                                        placeholder="Topic or location"
+                                        @keyup.enter="searchLessons"
+                                    >
+                                    <button class="button button-primary search-button" type="button" @click="searchLessons">
+                                        Search
+                                    </button>
+                                </div>
+                                <button v-if="searchQuery" class="summary-link search-clear" type="button" @click="clearSearch">
+                                    Clear search
+                                </button>
+                            </div>
+
+                            <div class="sort-field">
+                                <label for="sort-by">Sort by</label>
+                                <select id="sort-by" v-model="sortBy">
+                                    <option value="topic">Topic</option>
+                                    <option value="location">Location</option>
+                                    <option value="price">Price</option>
+                                    <option value="space">Available places</option>
+                                </select>
+                            </div>
+
+                            <div class="sort-field">
+                                <span class="sort-field-label" id="direction-label">Direction</span>
+                                <button
+                                    class="direction-button"
+                                    type="button"
+                                    aria-describedby="direction-label"
+                                    @click="sortDirection = sortDirection === 'asc' ? 'desc' : 'asc'"
+                                >
+                                    {{ sortDirection === 'asc' ? 'Ascending' : 'Descending' }}
+                                    <i class="fa-solid" :class="sortDirection === 'asc' ? 'fa-arrow-up' : 'fa-arrow-down'" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="result-count">
+                                <strong>{{ displayedLessons.length }}</strong>
+                                lessons shown
+                            </div>
+                        </aside>
+
+                        <div class="lesson-grid">
+                            <article
+                                class="lesson-card"
+                                v-for="lesson in displayedLessons"
+                                :key="lesson._id"
+                                :class="{ 'is-full': lesson.space === 0 }"
+                            >
+                                <div class="lesson-media">
+                                    <span class="lesson-icon" aria-hidden="true">
+                                        <i class="fa-solid" :class="lesson.icon"></i>
+                                    </span>
+                                    <span
+                                        class="availability-badge"
+                                        :class="{
+                                            'is-limited': lesson.space > 0 && lesson.space < 3,
+                                            'is-full': lesson.space === 0
+                                        }"
+                                    >
+                                        <span class="availability-dot" aria-hidden="true"></span>
+                                        {{ lesson.space === 0 ? 'Full' : lesson.space + ' places' }}
+                                    </span>
+                                </div>
+
+                                <div class="lesson-body">
+                                    <div class="lesson-heading">
+                                        <h3>{{ lesson.topic }}</h3>
+                                        <p class="lesson-price">
+                                            <span class="price-value">Rs {{ lesson.price }}</span>
+                                            <span class="price-unit">per term</span>
+                                        </p>
+                                    </div>
+
+                                    <div class="lesson-meta">
+                                        <span>
+                                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                            {{ lesson.location }}
+                                        </span>
+                                        <span>
+                                            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                                            {{ lesson.schedule }}
+                                        </span>
+                                        <span>
+                                            <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                                            {{ enrolmentCount(lesson._id) }} enrolled
+                                        </span>
+                                    </div>
+
+                                    <p class="lesson-description">{{ lesson.description }}</p>
+
+                                    <div class="lesson-availability">
+                                        <div
+                                            class="space-meter"
+                                            role="img"
+                                            :aria-label="lesson.space + ' of ' + lesson.capacity + ' places available'"
+                                            :class="{
+                                                'is-limited': lesson.space > 0 && lesson.space < 3,
+                                                'is-full': lesson.space === 0
+                                            }"
+                                        >
+                                            <span
+                                                class="space-meter-fill"
+                                                :style="{ width: (lesson.space / lesson.capacity) * 100 + '%' }"
+                                            ></span>
+                                        </div>
+                                        <p class="space-copy">
+                                            <strong>{{ lesson.space }} of {{ lesson.capacity }}</strong>
+                                            places left
+                                        </p>
+                                    </div>
+
+                                    <div class="lesson-footer">
+                                        <span class="lesson-age">Ages {{ lesson.ageRange }}</span>
+                                        <button
+                                            class="button button-primary lesson-button"
+                                            type="button"
+                                            @click="addToCart(lesson)"
+                                            :disabled="lesson.space === 0"
+                                        >
+                                            {{ lesson.space === 0 ? 'Fully booked' : 'Add to cart' }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="catalogue booking-view" id="booking" v-else-if="currentView === 'booking'">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-note">Your booking</p>
+                            <h2>Reserved places for your child.</h2>
+                        </div>
+                        <p class="section-meta">
+                            Each lesson in your cart holds one place. Removing a line restores that place to the catalogue.
+                        </p>
+                    </div>
+
+                    <div class="booking-layout">
+                        <div class="booking-lines" v-if="cartItems.length">
+                            <article class="booking-line" v-for="item in cartItems" :key="item.lesson._id">
+                                <div class="booking-line-main">
+                                    <span class="booking-line-icon" aria-hidden="true">
+                                        <i class="fa-solid" :class="item.lesson.icon"></i>
+                                    </span>
+                                    <div>
+                                        <h3>{{ item.lesson.topic }}</h3>
+                                        <p>{{ item.lesson.location }} · {{ item.lesson.schedule }}</p>
+                                    </div>
+                                </div>
+                                <div class="booking-line-meta">
+                                    <span>Qty {{ item.quantity }}</span>
+                                    <strong>Rs {{ item.lesson.price * item.quantity }}</strong>
+                                    <button
+                                        class="remove-button"
+                                        type="button"
+                                        @click="removeFromCart(item.lesson._id)"
+                                        :aria-label="'Remove one place from ' + item.lesson.topic"
+                                    >
+                                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                        Remove one
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="empty-booking" v-else>
+                            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                            <h3>Your booking is empty.</h3>
+                            <p>Add a lesson from the catalogue to reserve a place.</p>
+                            <button class="button button-primary" type="button" @click="showLessons">Browse lessons</button>
+                        </div>
+
+                        <aside class="booking-summary" v-if="cartItems.length || checkoutSuccess || checkoutError">
+                            <p class="preview-label">Summary</p>
+                            <dl class="summary-list">
+                                <div>
+                                    <dt>Places reserved</dt>
+                                    <dd>{{ cartCount }}</dd>
+                                </div>
+                                <div>
+                                    <dt>Estimated total</dt>
+                                    <dd>Rs {{ cartTotal }}</dd>
+                                </div>
+                            </dl>
+                            <form class="checkout-form" @submit.prevent="submitCheckout" novalidate>
+                                <div class="form-field">
+                                    <label for="checkout-name">Parent or student name</label>
+                                    <input
+                                        id="checkout-name"
+                                        type="text"
+                                        v-model.trim="checkoutForm.name"
+                                        autocomplete="name"
+                                        placeholder="e.g. Priya Bundhoo"
+                                        :aria-invalid="checkoutErrors.name ? 'true' : 'false'"
+                                        :aria-describedby="checkoutErrors.name ? 'name-error' : null"
+                                    >
+                                    <p v-if="checkoutErrors.name" id="name-error" class="field-error" role="alert">{{ checkoutErrors.name }}</p>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="checkout-phone">Phone number</label>
+                                    <input
+                                        id="checkout-phone"
+                                        type="tel"
+                                        inputmode="numeric"
+                                        v-model.trim="checkoutForm.phone"
+                                        autocomplete="tel"
+                                        placeholder="e.g. 12345678"
+                                        :aria-invalid="checkoutErrors.phone ? 'true' : 'false'"
+                                        :aria-describedby="checkoutErrors.phone ? 'phone-error' : null"
+                                    >
+                                    <p v-if="checkoutErrors.phone" id="phone-error" class="field-error" role="alert">{{ checkoutErrors.phone }}</p>
+                                </div>
+
+                                <button
+                                    class="button button-primary checkout-button"
+                                    type="submit"
+                                    :disabled="!checkoutValid"
+                                    :aria-busy="checkoutSubmitting ? 'true' : 'false'"
+                                >
+                                    {{ checkoutSubmitting ? 'Submitting booking...' : 'Confirm booking' }}
+                                </button>
+
+                                <p v-if="checkoutError" class="field-error checkout-error" role="alert">
+                                    <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                                    {{ checkoutError }}
+                                </p>
+
+                                <p v-if="checkoutSuccess" id="checkout-success" class="success-message" role="status">
+                                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                                    Booking submitted. Order saved and lesson spaces updated.
+                                </p>
+
+                                <p class="form-note">
+                                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                                    Name: letters and single spaces. Phone: 7 or 8 digits. Confirm booking stays disabled until the cart and both fields are valid. Checkout is non-atomic: the order is created before lesson spaces are updated.
+                                </p>
+                            </form>
+                            <button class="summary-link" type="button" @click="showLessons">Continue browsing</button>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <section class="catalogue teachers-view" id="teachers" v-else-if="currentView === 'teachers'">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-note">Our teachers</p>
+                            <h2>Meet the people behind the lessons.</h2>
+                        </div>
+                        <p class="section-meta">
+                            Select a teacher to see the lessons they lead.
+                        </p>
+                    </div>
+
+                    <div class="teacher-grid" v-if="teachers.length">
+                        <article class="teacher-card" v-for="teacher in teachers" :key="teacher._id">
+                            <div class="teacher-card-top">
+                                <img
+                                    class="teacher-photo"
+                                    :src="teacherPhotoUrl(teacher)"
+                                    :alt="teacherFullName(teacher) + ' profile illustration'"
+                                    loading="lazy"
+                                >
+                                <div>
+                                    <h3>{{ teacherFullName(teacher) }}</h3>
+                                    <p class="teacher-subject">{{ teacher.subject }}</p>
+                                </div>
+                            </div>
+                            <p class="teacher-bio">{{ teacher.bio }}</p>
+                            <button class="button button-primary teacher-button" type="button" @click="loadTeacherLessons(teacher._id)">
+                                View lessons
+                            </button>
+                        </article>
+                    </div>
+
+                    <div class="empty-booking" v-else>
+                        <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+                        <h3>No teachers loaded yet.</h3>
+                        <p>Teacher information will appear here when the API is available.</p>
+                        <button class="button button-primary" type="button" @click="loadTeachers">Load teachers</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="catalogue teachers-view" id="teacher-detail" v-else-if="currentView === 'teacher-detail'">
+                <div class="container">
+                    <div class="section-heading">
+                        <div>
+                            <p class="section-note">Teacher detail</p>
+                            <h2>{{ selectedTeacher ? teacherFullName(selectedTeacher) : 'Teacher lessons' }}</h2>
+                        </div>
+                        <p class="section-meta">
+                            Lessons taught by the selected teacher.
+                        </p>
+                    </div>
+
+                    <div class="teacher-detail-layout">
+                        <aside class="booking-summary teacher-detail-card" v-if="selectedTeacher">
+                            <p class="preview-label">Teacher</p>
+                            <p class="teacher-detail-name">{{ teacherFullName(selectedTeacher) }}</p>
+                            <p class="teacher-subject">{{ selectedTeacher.subject }}</p>
+                            <p class="teacher-bio">{{ selectedTeacher.bio }}</p>
+                            <button class="summary-link" type="button" @click="showTeachers">Back to teachers</button>
+                        </aside>
+
+                        <div class="lesson-grid" v-if="teacherLessons.length">
+                            <article class="lesson-card" v-for="lesson in teacherLessons" :key="lesson._id">
+                                <div class="lesson-media">
+                                    <span class="lesson-icon" aria-hidden="true">
+                                        <i class="fa-solid" :class="lesson.icon"></i>
+                                    </span>
+                                    <span class="availability-badge">
+                                        <span class="availability-dot" aria-hidden="true"></span>
+                                        {{ lesson.space }} places
+                                    </span>
+                                </div>
+                                <div class="lesson-body">
+                                    <div class="lesson-heading">
+                                        <h3>{{ lesson.topic }}</h3>
+                                        <p class="lesson-price">
+                                            <span class="price-value">Rs {{ lesson.price }}</span>
+                                            <span class="price-unit">per term</span>
+                                        </p>
+                                    </div>
+                                    <div class="lesson-meta">
+                                        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ lesson.location }}</span>
+                                        <span><i class="fa-regular fa-clock" aria-hidden="true"></i>{{ lesson.schedule }}</span>
+                                        <span><i class="fa-solid fa-user-group" aria-hidden="true"></i>{{ enrolmentCount(lesson._id) }} enrolled</span>
+                                    </div>
+                                    <p class="lesson-description">{{ lesson.description }}</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="empty-booking" v-else>
+                            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                            <h3>No lessons found for this teacher.</h3>
+                            <p>Check the API or select another teacher.</p>
+                            <button class="button button-primary" type="button" @click="showTeachers">Back to teachers</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="how-it-works" id="how-it-works">
+                <div class="container how-grid">
+                    <div class="how-intro">
+                        <p class="section-note">How booking works</p>
+                        <h2>Three steps, no guesswork.</h2>
+                        <p>
+                            Browse the timetable, reserve a place, and confirm your details.
+                            No online payment is taken in this coursework demonstration.
+                        </p>
+                    </div>
+
+                    <ol class="steps">
+                        <li class="step">
+                            <span class="step-number" aria-hidden="true">1</span>
+                            <div>
+                                <h3>Choose a lesson</h3>
+                                <p>Compare topic, location, price and remaining places.</p>
+                            </div>
+                        </li>
+                        <li class="step">
+                            <span class="step-number" aria-hidden="true">2</span>
+                            <div>
+                                <h3>Reserve a place</h3>
+                                <p>Add a lesson to your booking and review the places you have reserved.</p>
+                            </div>
+                        </li>
+                        <li class="step">
+                            <span class="step-number" aria-hidden="true">3</span>
+                            <div>
+                                <h3>Confirm your details</h3>
+                                <p>Enter a parent or student name and phone number, then submit the booking.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer" id="about">
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <a class="brand brand--footer" href="#top" aria-label="AfterClass home">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M4.5 16.5c3-5.8 6.8-8.6 15-10.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M8.2 19.2c2.3-3.4 5-5.2 9.4-6.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+                            </svg>
+                        </span>
+                        <span class="brand-name" v-text="siteName"></span>
+                    </a>
+                    <p v-text="tagline"></p>
+                    <p class="footer-note">
+                        A fictional after-school booking service created for CST3144 Full Stack
+                        Development at Middlesex University Mauritius.
+                    </p>
+                </div>
+
+                <nav class="footer-nav" aria-label="Footer">
+                    <h2>Explore</h2>
+                    <a href="#lessons" @click="showLessons">Lessons</a>
+                    <a href="#how-it-works">How booking works</a>
+                    <a href="#top">Back to top</a>
+                </nav>
+
+                <div class="footer-project">
+                    <h2>About this project</h2>
+                    <p>
+                        Lessons, teachers and prices are invented. No real bookings, payments or
+                        personal data are processed.
+                    </p>
+                    <p class="footer-meta">Phase 3 · Catalogue, cart and checkout validation</p>
+                </div>
+            </div>
+
+            <div class="container footer-bottom">
+                <p>AfterClass · CST3144 coursework project</p>
+                <p>Vue 3 · Custom CSS · <span v-text="currentYear"></span></p>
+            </div>
+        </footer>
+    </div>
+
+    <noscript>
+        <p class="noscript-message">AfterClass needs JavaScript enabled to display lesson details.</p>
+    </noscript>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/lessons.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
