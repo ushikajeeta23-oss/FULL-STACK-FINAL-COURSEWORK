@@ -49,11 +49,11 @@ The two checkout calls are deliberately **not atomic**. This is a documented cou
 
 ## Deployment
 
-For GitHub Pages, change only `js/config.js` to the exact Render URL copied from Render:
+The published GitHub Pages site is https://ushikajeeta23-oss.github.io/FULL-STACK-FINAL-COURSEWORK/ . It is backed by the exact Render URL copied from Render in `js/config.js`:
 
 ```js
 window.afterClassConfig = {
-    apiBase: "https://<actual-service>.onrender.com"
+    apiBase: "https://afterclass-m01036409.onrender.com"
 };
 ```
 
@@ -66,6 +66,4 @@ cd afterclass-frontend
 node --test tests/app.test.js
 ```
 
-Observed after the latest patches: **41 tests passed, 0 failed**. A local headless-browser integration run also passed **27 checks** at 390px, 768px and 1280px, covering lesson loading, sorting, search, teacher selection and photos, enrolment, cart, removal, checkout, invalid details, network failure, failed PUT, duplicate clicks, confirmation, zero availability and horizontal-overflow checks. These checks used a locally started backend in in-memory mode; they are not evidence of a deployed endpoint or Atlas persistence.
-
-No deployment URLs are listed here because no GitHub Pages or Render deployment has been performed in this workspace.
+Observed after the latest patches: **41 tests passed, 0 failed**. A local headless-browser integration run passed **27 checks** at 390px, 768px and 1280px. The same **27 checks** also passed against the live GitHub Pages site and Render API, and the deployed run used the real `js/config.js` without a local override. Coverage includes lesson loading, sorting, search, teacher selection and photos, enrolment, cart, removal, checkout, invalid details, network failure, failed PUT, duplicate clicks, confirmation, zero availability and horizontal-overflow checks. Full records are in `evidence/live-browser-summary.md` and `evidence/live-browser-results.json`.

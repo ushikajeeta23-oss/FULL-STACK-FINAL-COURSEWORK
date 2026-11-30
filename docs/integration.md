@@ -5,10 +5,14 @@
 `js/config.js` is the only file that changes between local development and deployment:
 
 ```js
-window.afterClassConfig = { apiBase: "http://localhost:4000" };
+// local
+window.afterClassConfig = { apiBase: "http://localhost:3000" };
+
+// deployed value copied from Render
+window.afterClassConfig = { apiBase: "https://afterclass-m01036409.onrender.com" };
 ```
 
-The deployed value must be copied from Render after the backend service exists. Do not guess the URL and do not leave `localhost` in a GitHub Pages build.
+The published build uses the deployed value above. Do not guess the URL and do not leave `localhost` in a GitHub Pages build. The live site is https://ushikajeeta23-oss.github.io/FULL-STACK-FINAL-COURSEWORK/ .
 
 ## Request map
 

@@ -1,25 +1,37 @@
 # Postman / Newman evidence
 
+## Local run
+
 Command executed from `C:\Users\shi23\AppData\Local\Temp\opencode\afterclass-verify`:
 
 ```text
 node newman-check.js
 ```
 
-The wrapper started `C:\Users\shi23\afterclass-backend\server.js` with `PORT=4200`, `NODE_ENV=development` and no `MONGODB_URI`, then ran:
+The wrapper started `C:\Users\shi23\afterclass-backend\server.js` with `PORT=4200`, `NODE_ENV=development` and no `MONGODB_URI`, then ran the collection with `--env-var base_url=http://localhost:4200`.
+
+Result: **exit code 0**, **1 iteration**, **19 requests**, **0 failed**, **19 test scripts**, **47 assertions**, **0 failed**. This run used in-memory storage and is not evidence of Atlas persistence or deployment.
+
+## Deployed run
+
+Command executed from the same verification folder:
+
+```text
+node newman-live.js
+```
+
+The wrapper ran the same collection and environment against the exact Render URL copied from Render:
 
 ```text
 newman run C:\Users\shi23\postman\afterclass.postman_collection.json
   -e C:\Users\shi23\postman\afterclass.postman_environment.json
-  --env-var base_url=http://localhost:4200
+  --env-var base_url=https://afterclass-m01036409.onrender.com
   --reporters cli
 ```
 
-Result: **exit code 0**, **1 iteration**, **19 requests**, **0 failed**, **19 test scripts**, **47 assertions**, **0 failed**. Total run duration was 1675 ms; average response time was 3 ms.
+Result: **exit code 0**, **1 iteration**, **19 requests**, **0 failed**, **47 assertions**, **0 failed**. The deployed collection name is `AfterClass - CST3144 API Tests`; the deployed environment is `AfterClass Deployed - CST3144`; the variable is `base_url`.
 
-Collection: `AfterClass - CST3144 API Tests`. Environment: `AfterClass Local - CST3144`. Variable used: `base_url`.
-
-Requests covered:
+Requests covered against the live API:
 
 - `GET /lessons` with contract-shape assertions and `lessonId` capture.
 - `GET /lessons?search=Quatre Bornes` with case-insensitive match assertions.
@@ -31,4 +43,4 @@ Requests covered:
 - `GET /enrolment/:lessonid` after checkout, checking the created order contributed to the count.
 - `GET /images/teacher-amita.svg` with SVG content-type and markup assertions, plus 404 for a missing image.
 
-This was a local in-memory run. It is not evidence of Atlas persistence or a deployed endpoint.
+The live run created one disposable order named `Priya Bundhoo`; it was removed afterwards, lesson availability was restored, and a final Atlas check reported 12 lessons, 6 teachers and 0 orders.
