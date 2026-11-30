@@ -21,4 +21,4 @@ Live URLs used (copied from the providers, not invented):
 
 The local runs prove the code in isolation. The live runs establish the deployed Pages site, Render API and Atlas-backed persistence together. Disposable orders created by live verification were removed and lesson availability was restored to the seed value; exported Atlas collections contain 12 lessons, 6 teachers and 0 orders.
 
-Evidence details are in `browser-results.json`, `live-browser-results.json`, `newman-summary.md`, `live-browser-summary.md`, `atlas-live-verification.md`, `deployment-summary.md` and `atlas-exports/`.
+Evidence details are in `browser-results.json`, `live-browser-results.json`, `newman-summary.md`, `live-browser-summary.md`, `atlas-live-verification.md`, `deployment-summary.md`, `render-logs.md` and `atlas-exports/`.

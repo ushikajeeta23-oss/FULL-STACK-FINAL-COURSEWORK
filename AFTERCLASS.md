@@ -226,7 +226,7 @@ Before submission:
 
 ## 9. AI-assistance declaration template
 
-Customise dates, then include this in the submission. The student must review and understand every item.
+A standalone copy is also provided as `AI-USE-DECLARATION.md`. The student must review and understand every item.
 
 ```markdown
 ## AI-assistance declaration
