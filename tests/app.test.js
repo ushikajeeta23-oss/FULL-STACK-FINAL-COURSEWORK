@@ -514,9 +514,11 @@ test("teacherFullName and teacherPhotoUrl use the API teacher fields and apiBase
     const { options, state } = freshState();
     const context = makeContext(state, options);
     const teacher = { firstName: "Amita", lastName: "Ramful", photo: "/images/teacher-amita.svg" };
+    const configSource = fs.readFileSync(configPath, "utf8");
+    const configuredApiBase = [...configSource.matchAll(/apiBase:\s*"([^"]+)"/g)].pop()[1];
 
     assert.equal(context.teacherFullName(teacher), "Amita Ramful");
-    assert.equal(context.teacherPhotoUrl(teacher), "http://localhost:4000/images/teacher-amita.svg");
+    assert.equal(context.teacherPhotoUrl(teacher), `${configuredApiBase}/images/teacher-amita.svg`);
     assert.equal(context.teacherPhotoUrl({ photo: "https://cdn.example.com/a.svg" }), "https://cdn.example.com/a.svg");
 });
 
