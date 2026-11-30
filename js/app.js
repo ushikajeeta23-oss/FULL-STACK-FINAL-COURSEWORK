@@ -7,7 +7,7 @@ createApp({
             tagline: "Learning continues beyond the classroom.",
             currentTerm: "Term 1 · 2026",
             currentYear: new Date().getFullYear(),
-            apiBase: (window.afterClassConfig && window.afterClassConfig.apiBase) || "http://localhost:4000",
+            apiBase: (window.afterClassConfig && window.afterClassConfig.apiBase) || "http://localhost:3000",
             lessons: window.afterClassLessons.map((lesson) => ({ ...lesson })),
             cart: [],
             currentView: "lessons",

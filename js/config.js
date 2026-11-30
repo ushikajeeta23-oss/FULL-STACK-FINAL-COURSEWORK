@@ -1,6 +1,5 @@
-// Change apiBase to the exact deployed Render URL before publishing to GitHub Pages,
-// for example: window.afterClassConfig = { apiBase: "https://<service>.onrender.com" };
-// Keep the value copied from Render; never invent or guess a deployment URL.
+// Deployed value copied from Render. Keep this URL exact; never invent or guess it.
+// The local development value is http://localhost:3000.
 window.afterClassConfig = {
     apiBase: "https://afterclass-m01036409.onrender.com"
 };

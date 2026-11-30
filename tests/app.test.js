@@ -29,7 +29,7 @@ function loadAppOptions() {
         }
     };
     sandbox.window = sandbox;
-    sandbox.window.afterClassConfig = { apiBase: "http://localhost:4000" };
+    sandbox.window.afterClassConfig = { apiBase: "http://localhost:3000" };
 
     if (fs.existsSync(configPath)) {
         vm.runInContext(fs.readFileSync(configPath, "utf8"), sandbox, { filename: configPath });
